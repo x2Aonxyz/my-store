@@ -1,18 +1,24 @@
-import { ProductCard } from "@/components/product-card";
+import { AnnouncementBar } from "@/components/store/announcement-bar";
+import { Hero } from "@/components/store/hero";
+import { filterProducts, ProductSection } from "@/components/store/product-section";
+import { SiteFooter } from "@/components/store/site-footer";
+import { SiteHeader } from "@/components/store/site-header";
 import { mockProducts } from "@/lib/mock-products";
 
-export default function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
+  // ครั้งที่ 5 เราจะเปลี่ยนบรรทัดนี้ไปดึงสินค้าจาก /api/products แทนข้อมูลจำลอง
+  const products = mockProducts;
+
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      <header className="mb-8">
-        <h1 className="text-4xl font-bold">ร้านค้าของฉัน</h1>
-        <p className="text-muted-foreground">Know the Core · Build the Store</p>
-      </header>
-      <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {mockProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </section>
-    </main>
+    <>
+      <AnnouncementBar messages={["ร้านตัวอย่างของคอร์ส Zero to Checkout · ยังไม่เปิดขายจริง"]} />
+      <SiteHeader searchValue={q} />
+      <main className="flex-1">
+        {!q && <Hero products={products} />}
+        <ProductSection products={filterProducts(products, q)} query={q} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
