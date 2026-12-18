@@ -9,9 +9,6 @@ export const meRoutes = new Elysia().get("/me", async ({ request, status }) => {
     return status(401, { error: "ยังไม่ได้เข้าสู่ระบบ" });
   }
 
-  return {
-    id: session.user.id,
-    name: session.user.name,
-    email: session.user.email,
-  };
+  const { id, name, email, role } = session.user;
+  return { id, name, email, role };
 });

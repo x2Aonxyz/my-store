@@ -10,6 +10,12 @@ import * as schema from "@/db/schema";
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   emailAndPassword: { enabled: true },
+  user: {
+    additionalFields: {
+      // input: false = ห้ามรับค่านี้จากคนสมัคร ไม่งั้นใครแนบ role: "admin" มาตอนสมัครก็ได้เป็นผู้ดูแลร้านทันที
+      role: { type: "string", defaultValue: "customer", input: false },
+    },
+  },
   socialProviders: {
     // เข้าสู่ระบบด้วย Google — สองค่านี้ได้จาก Google Cloud Console (Lab 3 Part G)
     google: {

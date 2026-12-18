@@ -62,6 +62,8 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   image: text("image"),
+  // สิทธิ์ของคนนี้ในร้าน (ครั้งที่ 4): customer = ลูกค้า · admin = ผู้ดูแลร้าน — สมัครใหม่เป็น customer เสมอ
+  role: text("role").notNull().default("customer"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

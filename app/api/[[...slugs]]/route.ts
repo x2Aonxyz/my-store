@@ -4,3 +4,4 @@ import { app } from "@/server/app";
 // method ไหนไม่ได้ export ไว้ Next จะตอบ 405 ทันทีโดยไม่ถึง Elysia
 export const GET = app.fetch;
 export const POST = app.fetch;
+export const PATCH = app.fetch;
