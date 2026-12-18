@@ -4,6 +4,7 @@
 // ทุกปุ่มยิง fetch แบบเดียวกับที่เราพิมพ์เองใน DevTools Console เปิดแท็บ Network แล้วกดดูได้ว่าส่งอะไรไป
 
 import { LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { AnnouncementBar } from "@/components/store/announcement-bar";
@@ -11,9 +12,10 @@ import { AuthField, AuthPanel, AuthShell, FormError, GoogleButton, OrDivider } f
 import { PasswordField } from "@/components/store/password-field";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
-type Me = { id: string; name: string; email: string };
+// role มีตั้งแต่ครั้งที่ 4 — ร้านที่ยังไม่ได้ทำ /api/me จะไม่ส่งมา ปุ่มหลังร้านก็แค่ไม่ขึ้น
+type Me = { id: string; name: string; email: string; role?: string };
 type Mode = "sign-in" | "sign-up";
 
 // Better Auth ตอบ error เป็นรหัสภาษาอังกฤษ แปลงเป็นข้อความที่ลูกค้าอ่านรู้เรื่อง
@@ -143,6 +145,11 @@ export default function AccountPage() {
                 <div className="mb-4">
                   <FormError>{error}</FormError>
                 </div>
+              )}
+              {me.role === "admin" && (
+                <Link href="/admin" className={buttonVariants({ size: "lg", className: "mb-3 h-11 w-full" })}>
+                  ไปหลังร้าน
+                </Link>
               )}
               <Button variant="outline" size="lg" className="h-11 w-full rounded-lg" onClick={signOut} disabled={busy}>
                 ออกจากระบบ
